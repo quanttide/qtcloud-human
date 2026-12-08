@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../models/relation.dart';
+import 'lifecycle_checklist_screen.dart';
 
 /// 员工关系页面。
 ///
@@ -62,6 +63,16 @@ class _RelationScreenState extends State<RelationScreen> {
       padding: const EdgeInsets.all(16),
       children: [
         _buildHeaderCard(context, rel),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          icon: const Icon(Icons.checklist),
+          label: const Text('入离职检查清单'),
+          onPressed: () => Navigator.of(context).push<void>(
+            MaterialPageRoute<void>(
+              builder: (_) => const LifecycleChecklistScreen(),
+            ),
+          ),
+        ),
         const SizedBox(height: 24),
         Text('生命周期记录', style: textTheme.titleLarge),
         const SizedBox(height: 8),

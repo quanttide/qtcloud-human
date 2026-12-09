@@ -28,4 +28,7 @@ src/
 
 ## 部署
 
-待立项：对齐 `deploy-site` 模式（tag 触发 → OSS + CDN），域名与桶名由部署时确定。
+链路：推送 `site/*` tag → GitHub Actions 构建 → OSS 桶 `qtcloud-human-site` → CDN `human.cloud.quanttide.com`。
+
+- 流水线：`.github/workflows/deploy-site.yml`（只由 tag 触发）
+- 版本与发布：见 [CHANGELOG.md](CHANGELOG.md)

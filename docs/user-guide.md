@@ -54,7 +54,7 @@ qtcloud-human/
 生产工作台入口：
 
 ```text
-https://human.cloud.quanttide.com/
+https://studio.human.cloud.quanttide.com/
 ```
 
 进入后使用统一认证登录。前端通过 OAuth token 调用认证服务和 provider API，刷新令牌保存在浏览器会话存储中。

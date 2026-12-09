@@ -8,7 +8,7 @@
 |------|------|------|
 | 客户端形态 | Flutter Web（量潮人事云工作台） | `src/studio`，`flutter build web --release` 产出站点 |
 | 发布分发 | 阿里云 OSS 桶 `qtcloud-human-studio` | 静态网站托管（index.html 默认页）+ 公共读 |
-| CDN | 阿里云 CDN `human.cloud.quanttide.com` | 源站 OSS（域名回源），单域名证书 `human.cloud.quanttide.com`（acme.sh dns_ali 签发，泛域名 `*.quanttide.com` 不匹配多级子域，续期后重跑 `scripts/configure-human-cdn.sh`） |
+| CDN | 阿里云 CDN `human.cloud.quanttide.com`（展示站）与 `studio.human.cloud.quanttide.com`（工作台） | 展示站源站 OSS `qtcloud-human-site`（私有回源），工作台源站 OSS `qtcloud-human-studio`（私有回源）；证书：展示站用泛域名 `*.cloud.quanttide.com`（acme.sh dns_ali，续期后重跑 `scripts/configure-human-cdn.sh`），工作台用 `*.human.cloud.quanttide.com`（续期自动重绑） |
 | 服务端 | 阿里云函数计算 FC 3.0 custom-container | `src/provider` 构建 `qtcloud-human-provider` 镜像，镜像内置 `human-server`、`qtrecurit`、`lark-cli` 和 `curl` |
 
 ## 本 IaC 范围
@@ -43,7 +43,7 @@
 2. 设置 GitHub variable `QTCLOUD_HUMAN_API_BASE_URL=https://api.quanttide.com/qtcloud-human` 和 `QTCLOUD_HUMAN_AUTH_BASE_URL=https://api.quanttide.com/qtcloud-auth`。
 3. 推送 `provider/*` tag，等待 provider 镜像构建和 Terraform Apply 成功。
 4. 再推送 `studio/*` tag，构建时固化网关 API 地址和认证服务地址。
-5. 发布后访问 `https://human.cloud.quanttide.com/`，先用 dry-run 验证候选人列表、报告、收件箱同步和动作按钮。
+5. 发布后访问 `https://studio.human.cloud.quanttide.com/`，先用 dry-run 验证候选人列表、报告、收件箱同步和动作按钮。
 
 ## 真实招聘动作启用门禁
 
@@ -64,6 +64,7 @@
    - `AddCdnDomain`：`human.cloud.quanttide.com`，源站 OSS `qtcloud-human-studio.oss-cn-hangzhou.aliyuncs.com`（type=oss, port=443）
    - HTTPS：上传单域名证书（`SetCdnDomainSSLCertificate` CertType=upload；`acme.sh --issue --dns dns_ali -d human.cloud.quanttide.com` 签发，ZeroSSL 90 天，续期后重跑脚本）
    - DNS：`human.cloud.quanttide.com` CNAME → `human.cloud.quanttide.com.w.kunlunaq.com`（RR=`human.cloud`，注意精确匹配，避免被前缀记录误判）
+   - **2026-12-09 域名分工调整**：主域 `human.cloud.quanttide.com` 源站切至 `qtcloud-human-site`（展示站接管，`oss_auth`/`set_req_host_header`/`l2_oss_key` 私有回源 + `back_to_origin_url_rewrite` 根路径改写）；工作台新增 `studio.human.cloud.quanttide.com`（源站 `qtcloud-human-studio`，同套私有回源配置，证书 `*.human.cloud.quanttide.com`，DNS RR=`studio.human`，续期 reloadcmd `~/.acme.sh/deploy-cdn-cert-human-cloud.sh`）
 
 ## 使用
 

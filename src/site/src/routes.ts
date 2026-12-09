@@ -5,5 +5,5 @@ export const ROUTE_PATHS = {
 
 // 站外连接：studio（人事云工作台）
 export const EXTERNAL_LINKS = {
-  studio: 'https://human.cloud.quanttide.com',
+  studio: 'https://studio.human.cloud.quanttide.com',
 } as const

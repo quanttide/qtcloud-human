@@ -6,7 +6,7 @@
 
 ## 背景
 
-人事云工作台发布在 `https://human.cloud.quanttide.com/`，静态前端资源部署到阿里云 OSS 桶 `qtcloud-human-studio`，通过 CDN 域名 `human.cloud.quanttide.com` 对外访问。
+人事云工作台发布在 `https://studio.human.cloud.quanttide.com/`，静态前端资源部署到阿里云 OSS 桶 `qtcloud-human-studio`，通过 CDN 域名 `studio.human.cloud.quanttide.com` 对外访问。
 
 当前招聘页面曾是前端 mock 形态：页面负责展示投递邮件、初筛状态和人工处理入口，但数据来源尚未接入正式后端。`qtrecurit` CLI 则已经沉淀了招聘邮箱读取、统计报告、问卷发送、实训邀约、笔试通知和面试通知等实际操作能力。
 

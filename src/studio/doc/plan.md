@@ -19,7 +19,7 @@
 
 ### qtcloud-human
 
-人事云工作台当前发布到 `https://human.cloud.quanttide.com/`，静态资源部署在阿里云 OSS 桶 `qtcloud-human-studio`。
+人事云工作台当前发布到 `https://studio.human.cloud.quanttide.com/`，静态资源部署在阿里云 OSS 桶 `qtcloud-human-studio`。
 
 当前限制：
 

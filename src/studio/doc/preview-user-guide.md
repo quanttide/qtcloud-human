@@ -4,7 +4,7 @@
 
 ## 访问入口
 
-- 线上地址：<https://human.cloud.quanttide.com/>
+- 线上地址：<https://studio.human.cloud.quanttide.com/>
 - 当前前端版本：`studio/v0.1.0-alpha.3`
 - 当前后端版本：`provider/v0.1.3`
 - Provider API：`https://qtcloudman-prod-eqpdghspoh.cn-hangzhou.fcapp.run`
@@ -13,7 +13,7 @@
 
 | 功能 | 当前状态 | 说明 |
 |------|----------|------|
-| 打开人事云工作台 | 可用 | 通过 `human.cloud.quanttide.com` 访问 |
+| 打开人事云工作台 | 可用 | 通过 `studio.human.cloud.quanttide.com` 访问 |
 | 查看总览、计划、培训、绩效、薪酬、关系页面 | 可用 | 当前多为演示/样例数据 |
 | 招聘页面候选人列表 | 可用 | 预览环境当前为空列表，真实同步关闭 |
 | 生成招聘报告 | 可用 | dry-run 报告，不读取真实邮箱 |
@@ -26,7 +26,7 @@
 
 ### 1. 打开工作台
 
-1. 在浏览器访问 <https://human.cloud.quanttide.com/>。
+1. 在浏览器访问 <https://studio.human.cloud.quanttide.com/>。
 2. 等待 Flutter Web 应用加载完成。
 3. 左侧导航可切换总览、计划、招聘、培训、绩效、薪酬、关系等模块。
 
@@ -97,7 +97,7 @@
 
 ### 页面提示 provider API 不可用
 
-请确认访问的是 <https://human.cloud.quanttide.com/>，并把问题反馈给维护者。当前前端发布产物已经内置 provider API 地址。
+请确认访问的是 <https://studio.human.cloud.quanttide.com/>，并把问题反馈给维护者。当前前端发布产物已经内置 provider API 地址。
 
 ## 给维护者的上线记录
 

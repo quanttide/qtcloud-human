@@ -20,7 +20,7 @@ concurrency:
 env:
   TF_VAR_region: cn-hangzhou
   TF_VAR_environment: prod
-  TF_VAR_cors_origins: https://human.cloud.quanttide.com
+  TF_VAR_cors_origins: https://studio.human.cloud.quanttide.com
   TF_VAR_qtrecurit_dry_run_default: "true"
   # 默认保持真实招聘动作关闭；只有仓库变量显式设为 true 时才打开。
   TF_VAR_allow_real_recruitment_actions: ${{ vars.QTCLOUD_HUMAN_ALLOW_REAL_RECRUITMENT_ACTIONS == 'true' && 'true' || 'false' }}

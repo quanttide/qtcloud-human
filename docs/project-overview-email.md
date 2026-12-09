@@ -79,7 +79,7 @@ qtrecurit adapter
 生产工作台入口：
 
 ```text
-https://human.cloud.quanttide.com/
+https://studio.human.cloud.quanttide.com/
 ```
 
 首次进入后先完成统一认证，再进入招聘页面。推荐操作顺序：

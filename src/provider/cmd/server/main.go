@@ -134,7 +134,7 @@ func corsOrigins() []string {
 	value := os.Getenv("QTCLOUD_HUMAN_CORS_ORIGINS")
 	if value == "" {
 		return []string{
-			"https://human.cloud.quanttide.com",
+			"https://studio.human.cloud.quanttide.com",
 			"http://127.0.0.1:5080",
 			"http://localhost:5080",
 			"http://127.0.0.1:5081",

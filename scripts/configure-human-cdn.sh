@@ -1,11 +1,11 @@
 #!/bin/bash
-# 为 human.cloud.quanttide.com 配置 CDN HTTPS 证书 + DNS CNAME。
+# 为 human.cloud.quanttide.com（人事云展示站域名）配置 CDN HTTPS 证书 + DNS CNAME。
 #
-# 背景：human.cloud.quanttide.com 是量潮人事云工作台发布域名，CDN 源站为 OSS 桶 qtcloud-human-studio
-# （桶与 ACL 见 manifests/terraform/studio.tf；发布流程见 .github/workflows/deploy-studio.yml）。
-# 证书为 acme.sh 签发的单域名证书 human.cloud.quanttide.com（ZeroSSL ECC，dns_ali 验证），
-# 注意：泛域名证书 *.quanttide.com 不匹配多级子域（human.cloud.quanttide.com），需单独签发；
-# 续期后需重跑本脚本更新证书。
+# 背景：human.cloud.quanttide.com 自 2026-12-09 起为展示站（src/site）发布域名，
+# CDN 源站为 OSS 桶 qtcloud-human-site（私有回源 + 根路径改写）；
+# 工作台（src/studio）同日迁至 studio.human.cloud.quanttide.com（源站 qtcloud-human-studio）。
+# 证书为 acme.sh 签发的 *.cloud.quanttide.com 泛域名证书（dns_ali 验证，覆盖本域名）；
+# 该证书无 ReloadCmd 自动重绑，续期后需重跑本脚本。
 #
 # 前置：本机已登录 aliyun CLI（AK 模式）；acme.sh 证书目录存在。
 set -e

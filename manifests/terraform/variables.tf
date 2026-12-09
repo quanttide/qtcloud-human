@@ -36,7 +36,7 @@ variable "fc_timeout" {
 variable "cors_origins" {
   description = "允许访问 provider API 的前端来源，逗号分隔"
   type        = string
-  default     = "https://human.cloud.quanttide.com"
+  default     = "https://studio.human.cloud.quanttide.com"
 }
 
 variable "qtrecurit_dry_run_default" {

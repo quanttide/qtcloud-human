@@ -6,7 +6,6 @@ RUN apk add --no-cache musl-dev
 
 COPY third_party/qtrecurit/src/cli/Cargo.toml third_party/qtrecurit/src/cli/Cargo.lock ./
 COPY third_party/qtrecurit/src/cli/src ./src
-COPY third_party/qtrecurit/src/cli/templates ./templates
 RUN cargo build --release --locked --bin qtrecurit
 
 FROM golang:1.26-alpine AS build

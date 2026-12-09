@@ -11,7 +11,7 @@ QtCloud HR —— 人力资源领域产品，覆盖招聘、薪资核算等业�
 
 ## 展示站
 
-`src/site/` —— 员工档案界面演示站（React + TypeScript + Vite），用界面展示功能而非文字说明，见 [src/site/README.md](src/site/README.md)。
+`src/site/` —— 个人主页展示站（React + TypeScript + Vite）：让人介绍自己擅长什么、协作习惯，动态由 AI 实时更新，用界面展示而非文字说明，见 [src/site/README.md](src/site/README.md)。
 
 ## 文档目录
 

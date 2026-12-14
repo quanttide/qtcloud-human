@@ -49,7 +49,7 @@ func registerHumanRoutes(h *HumanHandler) *http.ServeMux {
 }
 
 func TestHealth(t *testing.T) {
-	req := httptest.NewRequest("GET", "/health", nil)
+	req := httptest.NewRequest("GET", "/healthz", nil)
 	rec := httptest.NewRecorder()
 	Health(rec, req)
 

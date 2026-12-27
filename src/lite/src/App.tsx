@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom'
 import Home from './pages/Home'
 import Training from './pages/Training'
+import HandbookClassWorkMonitorGuide from './pages/HandbookClassWorkMonitorGuide'
 import Layout from './components/Layout'
 import { ROUTE_PATHS } from './routes'
 import './App.css'
@@ -11,6 +12,10 @@ export function AppRoutes() {
     <Routes>
       <Route path={ROUTE_PATHS.home} element={<Home />} />
       <Route path={ROUTE_PATHS.training} element={<Training />} />
+      <Route
+        path={ROUTE_PATHS.handbookClassWorkMonitorGuide}
+        element={<HandbookClassWorkMonitorGuide />}
+      />
       <Route path="*" element={<Navigate to={ROUTE_PATHS.home} replace />} />
     </Routes>
   )

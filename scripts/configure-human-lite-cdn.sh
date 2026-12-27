@@ -79,12 +79,12 @@ except Exception:
     print('')
 ")
 [ -n "$CNAME" ] || CNAME="${DOMAIN}.w.kunlunaq.com"
-# RRKeyWord 会误匹配前缀，需在结果里精确过滤 RR=lite.human 且 Type=CNAME
-EXISTING=$("$ALIYUN" alidns DescribeDomainRecords --DomainName quanttide.com --RRKeyWord lite.human 2>/dev/null | python3 -c "
+# RRKeyWord 会误匹配前缀，需在结果里精确过滤 RR=lite.human.cloud 且 Type=CNAME
+EXISTING=$("$ALIYUN" alidns DescribeDomainRecords --DomainName quanttide.com --RRKeyWord lite.human.cloud 2>/dev/null | python3 -c "
 import sys, json
 try:
     recs = json.load(sys.stdin).get('DomainRecords', {}).get('Record', [])
-    hit = [r for r in recs if r.get('RR') == 'lite.human' and r.get('Type') == 'CNAME']
+    hit = [r for r in recs if r.get('RR') == 'lite.human.cloud' and r.get('Type') == 'CNAME']
     print(f\"{hit[0]['RecordId']}\t{hit[0]['Value']}\" if hit else '')
 except Exception:
     print('')
@@ -97,14 +97,14 @@ if [ -n "$EXISTING" ]; then
   else
     "$ALIYUN" alidns UpdateDomainRecord \
       --RecordId "$RID" \
-      --RR lite.human \
+      --RR lite.human.cloud \
       --Type CNAME \
       --Value "$CNAME"
   fi
 else
   "$ALIYUN" alidns AddDomainRecord \
     --DomainName quanttide.com \
-    --RR lite.human \
+    --RR lite.human.cloud \
     --Type CNAME \
     --Value "$CNAME"
 fi

@@ -52,7 +52,7 @@
    - HTTPS：上传单域名证书（`SetCdnDomainSSLCertificate` CertType=upload；`acme.sh --issue --dns dns_ali -d human.cloud.quanttide.com` 签发，ZeroSSL 90 天，续期后重跑脚本）
    - DNS：`human.cloud.quanttide.com` CNAME → `human.cloud.quanttide.com.w.kunlunaq.com`（RR=`human.cloud`，注意精确匹配，避免被前缀记录误判）
    - **2026-12-09 域名分工调整**：主域 `human.cloud.quanttide.com` 源站切至 `qtcloud-human-site`（展示站接管，`oss_auth`/`set_req_host_header`/`l2_oss_key` 私有回源 + `back_to_origin_url_rewrite` 根路径改写）；工作台新增 `studio.human.cloud.quanttide.com`（源站 `qtcloud-human-studio`，同套私有回源配置，证书 `*.human.cloud.quanttide.com`，DNS RR=`studio.human`，续期 reloadcmd `~/.acme.sh/deploy-cdn-cert-human-cloud.sh`）
-   - **2026-12-27 轻量端上线**：新增 `lite.human.cloud.quanttide.com`（源站 `qtcloud-human-lite`，桶私有，静态托管 index.html + 404.html(HttpStatus 200)，`manifests/oss/website-spa.xml`）；同套私有回源（`oss_auth` + `set_req_host_header` + `l2_oss_key`）与根路径改写；证书复用 `*.human.cloud.quanttide.com`；DNS RR=`lite.human` CNAME → `lite.human.cloud.quanttide.com.w.kunlunea.com`（以 CDN 实际分配为准，`kunlunaq`/`kunlunea` 按域名分配）；`BatchSetCdnDomainConfig` 的 `oss_pri_buckets`、`private_oss_ram_unauthorized` 等 argName API 不接受，只传最小参数即可（控制台会补齐其余）
+   - **2026-12-27 轻量端上线**：新增 `lite.human.cloud.quanttide.com`（源站 `qtcloud-human-lite`，桶私有，静态托管 index.html + 404.html(HttpStatus 200)，`manifests/oss/website-spa.xml`）；同套私有回源（`oss_auth` + `set_req_host_header` + `l2_oss_key`）与根路径改写；证书复用 `*.human.cloud.quanttide.com`；DNS RR=`lite.human.cloud` CNAME → `lite.human.cloud.quanttide.com.w.kunlunea.com`（以 CDN 实际分配为准，`kunlunaq`/`kunlunea` 按域名分配）；`BatchSetCdnDomainConfig` 的 `oss_pri_buckets`、`private_oss_ram_unauthorized` 等 argName API 不接受，只传最小参数即可（控制台会补齐其余）
 
 ## 使用
 

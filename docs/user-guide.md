@@ -36,7 +36,8 @@ qtcloud-human/
 │   ├── provider/              Go provider API
 │   ├── cli/                   Rust 命令行工具
 │   ├── studio/                Flutter 工作台
-│   └── site/                  React 展示站（个人主页：擅长与协作习惯）
+│   ├── site/                  React 展示站（个人主页：擅长与协作习惯）
+│   └── lite/                  React 轻量端（培训模块：主线任务、带教反馈与手册）
 ├── third_party/
 │   └── qtrecurit/             招聘 CLI 子模块
 ├── manifests/terraform/       阿里云 FC 部署配置

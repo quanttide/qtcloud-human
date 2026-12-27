@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## [0.1.20] - 2026-12-27
+
+### Removed
+
+- 移除招聘集成：招聘归量潮联盟，人事领域解耦——删除招聘 adapter、审计、handler、domain、store、统一认证 userinfo（auth）与全部 `/api/v1/recruitment/*` 接口，`/healthz` 与工时表 API 保留。
+- 镜像移除 `lark-cli`、`curl` 与 Node 运行时，仅保留 `human-server`；Terraform/FC 环境变量收敛为监听地址与 CORS（移除 `QTRECURIT_*`、招聘状态/审计/网关密钥等配置）。
+
+## [0.1.19] - 2026-12-09
+
+### Fixed
+
+- 移除 qtrecurit 模板 COPY——上游仓库已删除模板系统。
+
 ## [0.1.18] - 2026-09-12
 
 ### Fixed

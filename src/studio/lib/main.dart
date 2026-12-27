@@ -5,20 +5,13 @@ import 'screens/compensation_screen.dart';
 import 'screens/overview_screen.dart';
 import 'screens/performance_screen.dart';
 import 'screens/plan_screen.dart';
-import 'screens/recruitment_screen.dart';
 import 'screens/relation_screen.dart';
 import 'screens/training_screen.dart';
 import 'services/auth_client.dart';
-import 'services/recruitment_api_client.dart';
 
 const _authBaseUrl = String.fromEnvironment(
   'QTCLOUD_AUTH_BASE_URL',
   defaultValue: 'https://api.quanttide.com/qtcloud-auth',
-);
-const _apiBaseUrl = String.fromEnvironment('QTCLOUD_HUMAN_API_BASE_URL');
-const _operator = String.fromEnvironment(
-  'QTCLOUD_HUMAN_OPERATOR',
-  defaultValue: 'studio-user',
 );
 const _sessionTokenKey = 'qtcloud-human.access-token';
 const _sessionRefreshTokenKey = 'qtcloud-human.refresh-token';
@@ -289,15 +282,6 @@ class _WorkbenchShellState extends State<WorkbenchShell> {
     _pages = [
       const OverviewScreen(),
       const PlanScreen(),
-      RecruitmentPage(
-        apiClient: _apiBaseUrl.isEmpty
-            ? null
-            : RecruitmentApiClient(
-                baseUrl: _apiBaseUrl,
-                accessToken: widget.accessToken,
-                operator: _operator,
-              ),
-      ),
       const TrainingScreen(),
       const PerformanceScreen(),
       const CompensationScreen(),
@@ -342,11 +326,6 @@ class _WorkbenchShellState extends State<WorkbenchShell> {
                 icon: Icon(Icons.event_note_outlined),
                 selectedIcon: Icon(Icons.event_note),
                 label: Text('计划'),
-              ),
-              NavigationRailDestination(
-                icon: Icon(Icons.mail_outline),
-                selectedIcon: Icon(Icons.mail),
-                label: Text('招聘'),
               ),
               NavigationRailDestination(
                 icon: Icon(Icons.school_outlined),

@@ -106,7 +106,6 @@ class _OverviewScreenState extends State<OverviewScreen> {
   Widget _buildStatCard(BuildContext context, Stat s) {
     final colorScheme = Theme.of(context).colorScheme;
     final icon = switch (s.module) {
-      '招聘' => Icons.mail_outline,
       '培训' => Icons.school_outlined,
       '绩效' => Icons.assessment_outlined,
       '薪酬' => Icons.payments_outlined,
@@ -154,7 +153,6 @@ class _OverviewScreenState extends State<OverviewScreen> {
   Widget _buildActivityCard(BuildContext context, Activity a) {
     final colorScheme = Theme.of(context).colorScheme;
     final icon = switch (a.module) {
-      '招聘' => Icons.mail_outline,
       '培训' => Icons.school_outlined,
       '绩效' => Icons.assessment_outlined,
       '薪酬' => Icons.payments_outlined,

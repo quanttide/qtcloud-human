@@ -2,7 +2,7 @@
 # 构建 Flutter Web 版，上传到既有 OSS 发布桶（qtcloud-human-studio），
 # 并刷新 CDN 缓存。
 #
-# 对齐 qtdata、qtclass 与 qtrecurit 的 deploy-studio.yml 模式：
+# 对齐 qtdata、qtclass 的 deploy-studio.yml 模式：
 #   studio/* tag → Actions（flutter build web，ossutil cp）→ OSS 桶（qtcloud-human-studio，静态网站托管）
 #   → CDN（studio.human.cloud.quanttide.com，免费证书）→ 用户浏览器
 #
@@ -10,7 +10,7 @@
 #
 # 所需 GitHub secrets / variables（org / repo 级）：
 #   - ALIYUN_ACCESS_KEY_ID / ALIYUN_ACCESS_KEY_SECRET（secret）：RAM 用户 AccessKey（OSS 上传 + CDN 刷新）
-#   - QTCLOUD_HUMAN_API_BASE_URL（variable）：provider API 网关地址，生产使用 https://api.quanttide.com/qtcloud-human
+#   - QTCLOUD_HUMAN_AUTH_BASE_URL（variable，可选）：统一认证服务地址，默认 https://api.quanttide.com/qtcloud-auth
 
 name: Deploy Studio
 
@@ -27,7 +27,6 @@ env:
   OSS_BUCKET: qtcloud-human-studio
   OSS_ENDPOINT: oss-cn-hangzhou.aliyuncs.com
   CDN_DOMAIN: studio.human.cloud.quanttide.com
-  PROVIDER_API_BASE_URL: ${{ vars.QTCLOUD_HUMAN_API_BASE_URL }}
   AUTH_BASE_URL: ${{ vars.QTCLOUD_HUMAN_AUTH_BASE_URL || 'https://api.quanttide.com/qtcloud-auth' }}
 
 jobs:
@@ -47,16 +46,9 @@ jobs:
         working-directory: src/studio
         run: flutter pub get
 
-      - name: Check Provider API Base URL
-        run: |
-          if [ -z "${PROVIDER_API_BASE_URL}" ]; then
-            echo "QTCLOUD_HUMAN_API_BASE_URL GitHub variable is required for Studio deployment." >&2
-            exit 1
-          fi
-
       - name: Build Web
         working-directory: src/studio
-        run: flutter build web --release --dart-define="QTCLOUD_HUMAN_API_BASE_URL=${PROVIDER_API_BASE_URL}" --dart-define="QTCLOUD_AUTH_BASE_URL=${AUTH_BASE_URL}"
+        run: flutter build web --release --dart-define="QTCLOUD_AUTH_BASE_URL=${AUTH_BASE_URL}"
 
       - name: Setup ossutil
         uses: manyuanrong/setup-ossutil@v3.0

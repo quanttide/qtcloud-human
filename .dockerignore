@@ -9,4 +9,3 @@
 **/*.log
 **/.env
 **/.env.*
-!third_party/qtrecurit/src/cli/templates/**

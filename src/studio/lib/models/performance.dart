@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 /// 绩效记录数据模型（v0.1 本地 assets mock 演示，契约先行）。
 ///
 /// 页面主体 = 行为成果记录（PerformanceRecord：时间、事项、结果），
-/// 与前台 qtrecurit 的 BehaviorRecord 同构——同一份契约、同一种展示。
+/// 与行为记录契约同构——同一份契约、同一种展示。
 /// 参考指标（Metric）与评估结果（Assessment）辅助呈现。
 
 /// 行为成果记录：这个人在绩效周期里做过什么，事实可回溯。

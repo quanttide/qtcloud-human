@@ -7,7 +7,7 @@ import '../models/plan.dart';
 
 /// 计划页面。
 ///
-/// 主体 = 计划列表：招聘计划、培训计划、绩效计划、薪酬结算计划等，
+/// 主体 = 计划列表：培训计划、绩效计划、薪酬结算计划等，
 /// 计划定义周期与目标，进度可追踪。
 class PlanScreen extends StatefulWidget {
   const PlanScreen({super.key});
